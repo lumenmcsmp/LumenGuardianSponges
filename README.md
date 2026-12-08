@@ -19,4 +19,4 @@ Renamed from GuardianSponges (1.1.0). The mod registers no blocks, items or enti
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
-Report issues: https://github.com/lumenmcsmp/GuardianSponges/issues
+Report issues: https://github.com/lumenmcsmp/LumenGuardianSponges/issues

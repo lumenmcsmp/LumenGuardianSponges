@@ -3,14 +3,14 @@
   "id": "lumenguardiansponges",
   "version": "${version}",
   "name": "LumenGuardianSponges",
-  "description": "Guardians (not elder guardians) have a configurable chance to drop a sponge on any death. Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/GuardianSponges/issues",
+  "description": "Guardians (not elder guardians) have a configurable chance to drop a sponge on any death. Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/LumenGuardianSponges/issues",
   "authors": [
     "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/lumenmcsmp/GuardianSponges",
-    "sources": "https://github.com/lumenmcsmp/GuardianSponges",
-    "issues": "https://github.com/lumenmcsmp/GuardianSponges/issues"
+    "homepage": "https://github.com/lumenmcsmp/LumenGuardianSponges",
+    "sources": "https://github.com/lumenmcsmp/LumenGuardianSponges",
+    "issues": "https://github.com/lumenmcsmp/LumenGuardianSponges/issues"
   },
   "license": "MIT",
   "environment": "*",
