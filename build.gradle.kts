@@ -21,6 +21,46 @@ dependencies {
 
 tasks.test { useJUnitPlatform() }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "lumenguardiansponges-gametest"
+        enableGameTests = false
+        enableClientGameTests = false
+        eula = true
+        clearRunDirectory = true
+    }
+}
+
+loom {
+    runs {
+        create("serverTest") {
+            server()
+            name = "Server test"
+            runDir = "build/servertest-run"
+            source(sourceSets["gametest"])
+            property("lumenguardiansponges.servertest", "true")
+            ideConfigGenerated(false)
+        }
+    }
+}
+
+// Headless dedicated-server test: real tick loop, exits non-zero on failure.
+tasks.register("prepareServerTest") {
+    val dir = layout.buildDirectory.dir("servertest-run")
+    doFirst {
+        val d = dir.get().asFile
+        d.mkdirs()
+        File(d, "eula.txt").writeText("eula=true\n")
+        File(d, "server.properties").writeText(
+            "server-port=25855\nonline-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nview-distance=4\n" +
+            "simulation-distance=4\ngenerate-structures=false\nlevel-name=world\nmax-tick-time=-1\n")
+        File(d, "world").deleteRecursively()
+        File(d, "config").deleteRecursively()
+    }
+}
+tasks.matching { it.name == "runServerTest" }.configureEach { dependsOn("prepareServerTest") }
+
 java {
     withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_25

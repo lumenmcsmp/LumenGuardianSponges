@@ -13,6 +13,7 @@ import net.minecraft.world.entity.monster.Guardian;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.gamerules.GameRules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +36,7 @@ public final class LumenGuardianSponges implements ModInitializer {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof Guardian) || entity instanceof ElderGuardian) return;
             if (!(entity.level() instanceof ServerLevel level)) return;
+            if (!level.getGameRules().get(GameRules.MOB_DROPS)) return;
             Config c = config;
             if (!c.roll(level.getRandom()::nextInt)) return;
             var drop = new ItemEntity(level, entity.getX(), entity.getY() + 0.5, entity.getZ(),
@@ -46,7 +48,13 @@ public final class LumenGuardianSponges implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
         {
             var reload = Commands.literal("reload").executes(ctx -> {
-                config = Config.load(file, config);
+                Config previous = config;
+                config = Config.load(file, previous);
+                if (config == previous) {
+                    ctx.getSource().sendFailure(Component.literal(
+                            "LumenGuardianSponges: could not read the config (see log), keeping the previous settings"));
+                    return 0;
+                }
                 ctx.getSource().sendSuccess(() -> Component.literal(
                         "LumenGuardianSponges: 1 in " + config.oneIn + ", amount " + config.amount
                                 + (config.enabled ? "" : " (disabled)")), true);
@@ -55,8 +63,10 @@ public final class LumenGuardianSponges implements ModInitializer {
             var node = dispatcher.register(Commands.literal("lumenguardiansponges")
                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .then(reload));
-            // Old command name kept as an alias.
-            dispatcher.register(Commands.literal("guardiansponges").redirect(node));
+            // Old command name kept as an alias. A redirect does not inherit the target's requirement.
+            dispatcher.register(Commands.literal("guardiansponges")
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .redirect(node));
         });
     }
 }

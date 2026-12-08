@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "lumenguardiansponges-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lumenmc.guardiansponges.gametest.ServerTest"]
+  },
+  "depends": {"lumenguardiansponges": "*"}
+}
