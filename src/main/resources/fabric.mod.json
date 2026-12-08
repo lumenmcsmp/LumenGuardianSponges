@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "guardiansponges",
+  "version": "${version}",
+  "name": "GuardianSponges",
+  "description": "Guardians (not elder guardians) have a configurable chance to drop a sponge on any death. Server-side only.\n\nReport issues to: https://github.com/LeivurGargiulo/GuardianSponges/issues",
+  "authors": [
+    "LeivurGargiulo"
+  ],
+  "contact": {
+    "homepage": "https://github.com/LeivurGargiulo/GuardianSponges",
+    "sources": "https://github.com/LeivurGargiulo/GuardianSponges",
+    "issues": "https://github.com/LeivurGargiulo/GuardianSponges/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.leivur.guardiansponges.GuardianSponges"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "icon": "assets/guardiansponges/icon.png"
+}
