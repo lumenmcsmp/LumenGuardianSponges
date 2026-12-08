@@ -1,4 +1,4 @@
-package dev.leivur.guardiansponges;
+package dev.lumenmc.guardiansponges;
 
 import com.mojang.brigadier.Command;
 import net.fabricmc.api.ModInitializer;
@@ -18,14 +18,16 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 
-public final class GuardianSponges implements ModInitializer {
-    public static final Logger LOGGER = LoggerFactory.getLogger("guardiansponges");
+public final class LumenGuardianSponges implements ModInitializer {
+    public static final Logger LOGGER = LoggerFactory.getLogger("lumenguardiansponges");
     private static Path file;
     private static volatile Config config = new Config();
 
     @Override
     public void onInitialize() {
-        file = FabricLoader.getInstance().getConfigDir().resolve("guardiansponges.json");
+        Path dir = FabricLoader.getInstance().getConfigDir();
+        file = dir.resolve("lumenguardiansponges.json");
+        Config.migrateLegacy(dir.resolve("guardiansponges.json"), file);
         config = Config.load(file, config);
         LOGGER.info("Guardians drop {}x sponge with a 1 in {} chance (enabled={})", config.amount, config.oneIn, config.enabled);
 
@@ -42,14 +44,19 @@ public final class GuardianSponges implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
-                dispatcher.register(Commands.literal("guardiansponges")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .then(Commands.literal("reload").executes(ctx -> {
-                            config = Config.load(file, config);
-                            ctx.getSource().sendSuccess(() -> Component.literal(
-                                    "GuardianSponges: 1 in " + config.oneIn + ", amount " + config.amount
-                                            + (config.enabled ? "" : " (disabled)")), true);
-                            return Command.SINGLE_SUCCESS;
-                        }))));
+        {
+            var reload = Commands.literal("reload").executes(ctx -> {
+                config = Config.load(file, config);
+                ctx.getSource().sendSuccess(() -> Component.literal(
+                        "LumenGuardianSponges: 1 in " + config.oneIn + ", amount " + config.amount
+                                + (config.enabled ? "" : " (disabled)")), true);
+                return Command.SINGLE_SUCCESS;
+            });
+            var node = dispatcher.register(Commands.literal("lumenguardiansponges")
+                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                    .then(reload));
+            // Old command name kept as an alias.
+            dispatcher.register(Commands.literal("guardiansponges").redirect(node));
+        });
     }
 }

@@ -1,4 +1,4 @@
-package dev.leivur.guardiansponges;
+package dev.lumenmc.guardiansponges;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.IntUnaryOperator;
 
-/** Settings at config/guardiansponges.json. */
+/** Settings at config/lumenguardiansponges.json. */
 public final class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -32,6 +32,19 @@ public final class Config {
         return enabled && nextInt.applyAsInt(oneIn) == 0;
     }
 
+    /** One-time copy of the pre-rename config. Never overwrites the new file and never deletes the old one. */
+    public static boolean migrateLegacy(Path legacy, Path target) {
+        try {
+            if (Files.exists(target) || !Files.exists(legacy)) return false;
+            Files.createDirectories(target.getParent());
+            Files.copy(legacy, target);
+            return true;
+        } catch (IOException e) {
+            LumenGuardianSponges.LOGGER.error("Could not migrate {} to {}", legacy, target, e);
+            return false;
+        }
+    }
+
     /** Parses JSON; null/blank gives defaults. Throws on malformed JSON. */
     public static Config parse(String json) {
         Config c = json == null || json.isBlank() ? null : GSON.fromJson(json, Config.class);
@@ -52,7 +65,7 @@ public final class Config {
             Files.writeString(file, GSON.toJson(c));
             return c;
         } catch (IOException | RuntimeException e) {
-            GuardianSponges.LOGGER.error("Could not read {}, keeping the previous settings", file, e);
+            LumenGuardianSponges.LOGGER.error("Could not read {}, keeping the previous settings", file, e);
             return fallback;
         }
     }

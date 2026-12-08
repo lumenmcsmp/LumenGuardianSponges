@@ -1,7 +1,9 @@
-package dev.leivur.guardiansponges;
+package dev.lumenmc.guardiansponges;
 
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,5 +43,20 @@ class ConfigTest {
 
     @Test void malformedJsonThrows() {
         assertThrows(RuntimeException.class, () -> Config.parse("{oneIn:"));
+    }
+
+    @Test void migratesLegacyConfigOnce(@org.junit.jupiter.api.io.TempDir Path dir) throws Exception {
+        Path old = dir.resolve("guardiansponges.json"), neu = dir.resolve("lumenguardiansponges.json");
+        Files.writeString(old, "{\"oneIn\":5}");
+        assertTrue(Config.migrateLegacy(old, neu));
+        assertEquals(5, Config.parse(Files.readString(neu)).oneIn);
+        assertTrue(Files.exists(old));
+        Files.writeString(neu, "{\"oneIn\":7}");
+        assertFalse(Config.migrateLegacy(old, neu));
+        assertEquals(7, Config.parse(Files.readString(neu)).oneIn);
+    }
+
+    @Test void noLegacyNoMigration(@org.junit.jupiter.api.io.TempDir Path dir) {
+        assertFalse(Config.migrateLegacy(dir.resolve("a.json"), dir.resolve("b.json")));
     }
 }

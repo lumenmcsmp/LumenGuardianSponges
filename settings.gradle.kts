@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "GuardianSponges"
+rootProject.name = "LumenGuardianSponges"

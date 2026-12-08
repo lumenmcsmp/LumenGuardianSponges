@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "guardiansponges",
+  "id": "lumenguardiansponges",
   "version": "${version}",
-  "name": "GuardianSponges",
+  "name": "LumenGuardianSponges",
   "description": "Guardians (not elder guardians) have a configurable chance to drop a sponge on any death. Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/GuardianSponges/issues",
   "authors": [
     "LumenMC"
@@ -16,7 +16,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.leivur.guardiansponges.GuardianSponges"
+      "dev.lumenmc.guardiansponges.LumenGuardianSponges"
     ]
   },
   "depends": {
@@ -25,5 +25,5 @@
     "java": ">=25",
     "fabric-api": "*"
   },
-  "icon": "assets/guardiansponges/icon.png"
+  "icon": "assets/lumenguardiansponges/icon.png"
 }
