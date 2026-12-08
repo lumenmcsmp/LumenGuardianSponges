@@ -17,4 +17,4 @@ Guardians (not elder guardians) have a configurable chance to drop a sponge on *
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
-Report issues: https://github.com/LeivurGargiulo/GuardianSponges/issues
+Report issues: https://github.com/lumenmcsmp/GuardianSponges/issues
