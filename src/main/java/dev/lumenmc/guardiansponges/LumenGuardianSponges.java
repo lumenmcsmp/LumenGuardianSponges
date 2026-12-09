@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.monster.ElderGuardian;
 import net.minecraft.world.entity.monster.Guardian;
@@ -51,13 +50,11 @@ public final class LumenGuardianSponges implements ModInitializer {
                 Config previous = config;
                 config = Config.load(file, previous);
                 if (config == previous) {
-                    ctx.getSource().sendFailure(Component.literal(
-                            "LumenGuardianSponges: could not read the config (see log), keeping the previous settings"));
+                    ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumenguardiansponges.reload.failed"));
                     return 0;
                 }
-                ctx.getSource().sendSuccess(() -> Component.literal(
-                        "LumenGuardianSponges: 1 in " + config.oneIn + ", amount " + config.amount
-                                + (config.enabled ? "" : " (disabled)")), true);
+                ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(),
+                        config.enabled ? "lumenguardiansponges.reload.ok" : "lumenguardiansponges.reload.disabled", config.oneIn, config.amount), true);
                 return Command.SINGLE_SUCCESS;
             });
             var node = dispatcher.register(Commands.literal("lumenguardiansponges")

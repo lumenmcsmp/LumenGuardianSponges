@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2
+- Command messages in Spanish for es_* clients (resolved on the server) and es_ar mod description.
+
 ## 1.1.1
 - Fixed: players without op could run `/guardiansponges reload` (the alias did not require permission).
 - Fixed: sponges dropped even with the `mob_drops` game rule off.

@@ -1,0 +1,7 @@
+{
+  "modmenu.nameTranslation.lumenguardiansponges": "Lumen Guardian Sponges",
+  "modmenu.descriptionTranslation.lumenguardiansponges": "Guardians (not elder guardians) have a configurable chance to drop a sponge on any death. Server-side only.",
+  "lumenguardiansponges.reload.failed": "LumenGuardianSponges: could not read the config (see log), keeping the previous settings",
+  "lumenguardiansponges.reload.ok": "LumenGuardianSponges: 1 in %1$s, amount %2$s",
+  "lumenguardiansponges.reload.disabled": "LumenGuardianSponges: 1 in %1$s, amount %2$s (disabled)"
+}

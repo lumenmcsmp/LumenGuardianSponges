@@ -1,0 +1,7 @@
+{
+  "modmenu.nameTranslation.lumenguardiansponges": "Lumen Guardian Sponges",
+  "modmenu.descriptionTranslation.lumenguardiansponges": "Los guardianes (no los ancianos) tienen una probabilidad configurable de soltar una esponja al morir. Solo servidor.",
+  "lumenguardiansponges.reload.failed": "LumenGuardianSponges: no se pudo leer la configuración (mirá el log), quedan los ajustes anteriores",
+  "lumenguardiansponges.reload.ok": "LumenGuardianSponges: 1 en %1$s, cantidad %2$s",
+  "lumenguardiansponges.reload.disabled": "LumenGuardianSponges: 1 en %1$s, cantidad %2$s (desactivado)"
+}
