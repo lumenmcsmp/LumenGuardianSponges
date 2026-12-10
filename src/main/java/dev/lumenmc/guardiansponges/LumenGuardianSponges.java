@@ -60,10 +60,6 @@ public final class LumenGuardianSponges implements ModInitializer {
             var node = dispatcher.register(Commands.literal("lumenguardiansponges")
                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                     .then(reload));
-            // Old command name kept as an alias. A redirect does not inherit the target's requirement.
-            dispatcher.register(Commands.literal("guardiansponges")
-                    .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                    .redirect(node));
         });
     }
 }
