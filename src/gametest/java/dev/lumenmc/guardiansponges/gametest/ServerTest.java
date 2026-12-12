@@ -80,8 +80,8 @@ public class ServerTest implements ModInitializer {
         CommandSourceStack nobody = FakePlayer.get(level).createCommandSourceStack();
 
         Files.writeString(config, "{\"oneIn\":1,\"amount\":3}");
-        check(runs(server, op, "lumenguardiansponges reload"), "op can reload");
-        check(!runs(server, nobody, "lumenguardiansponges reload"), "non-op cannot reload");
+        check(runs(server, op, "lumen sponges reload"), "op can reload");
+        check(!runs(server, nobody, "lumen sponges reload"), "non-op cannot reload");
         check(runs(server, op, "guardiansponges reload"), "op can reload through the alias");
         check(!runs(server, nobody, "guardiansponges reload"), "non-op cannot reload through the alias");
 
@@ -94,7 +94,7 @@ public class ServerTest implements ModInitializer {
         level.getGameRules().set(GameRules.MOB_DROPS, true, server);
 
         Files.writeString(config, "{oneIn:");
-        check(!runs(server, op, "lumenguardiansponges reload"), "broken config: reload reports failure");
+        check(!runs(server, op, "lumen sponges reload"), "broken config: reload reports failure");
         check(Files.readString(config).equals("{oneIn:"), "broken config left untouched");
         check(sponges(level, EntityTypes.GUARDIAN) == 3, "broken config: previous settings kept");
     }

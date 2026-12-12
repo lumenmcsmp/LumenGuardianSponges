@@ -57,9 +57,9 @@ public final class LumenGuardianSponges implements ModInitializer {
                         config.enabled ? "lumenguardiansponges.reload.ok" : "lumenguardiansponges.reload.disabled", config.oneIn, config.amount), true);
                 return Command.SINGLE_SUCCESS;
             });
-            var node = dispatcher.register(Commands.literal("lumenguardiansponges")
+            var node = dispatcher.register(Commands.literal("lumen").then(Commands.literal("sponges")
                     .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                    .then(reload));
+                    .then(reload)));
         });
     }
 }

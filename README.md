@@ -15,7 +15,7 @@ Renamed from GuardianSponges (1.1.0). The mod registers no blocks, items or enti
 
 - `oneIn`: 1 in N chance per guardian death (1 = always). Default 1000.
 - `amount`: sponges dropped on success (1 to 64).
-- `/lumenguardiansponges reload` (op) re-reads the file without a restart. `/guardiansponges` still works as an alias.
+- `/lumen sponges reload` (op) re-reads the file without a restart. `/guardiansponges` still works as an alias.
 
 Requires Fabric API, Minecraft 26.3, Java 25.
 
