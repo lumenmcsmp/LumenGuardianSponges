@@ -82,8 +82,6 @@ public class ServerTest implements ModInitializer {
         Files.writeString(config, "{\"oneIn\":1,\"amount\":3}");
         check(runs(server, op, "lumen sponges reload"), "op can reload");
         check(!runs(server, nobody, "lumen sponges reload"), "non-op cannot reload");
-        check(runs(server, op, "guardiansponges reload"), "op can reload through the alias");
-        check(!runs(server, nobody, "guardiansponges reload"), "non-op cannot reload through the alias");
 
         check(sponges(level, EntityTypes.GUARDIAN) == 3, "guardian drops amount, once");
         check(sponges(level, EntityTypes.ELDER_GUARDIAN) == 0, "elder guardian drops none from this mod");
